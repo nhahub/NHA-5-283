@@ -32,14 +32,11 @@ spec:
     spec:
       serviceAccountName: app-backend-sa
       automountServiceAccountToken: false
-      terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
-        seccompProfile:
-          type: RuntimeDefault
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -51,7 +48,7 @@ spec:
                 topologyKey: kubernetes.io/hostname
       containers:
         - name: backend
-          image: a7medsayed/depi-restaurant-backend:v1
+          image: fadel87/firegrill:backend-v21
           imagePullPolicy: Always
           ports:
             - name: http
@@ -61,16 +58,6 @@ spec:
                 name: backend-config
             - secretRef:
                 name: backend-secret
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop:
-                - ALL
-          lifecycle:
-            preStop:
-              exec:
-                command: ["/bin/sh", "-c", "sleep 5"]
           resources:
             requests:
               cpu: 100m
@@ -96,12 +83,6 @@ spec:
               port: http
             periodSeconds: 10
             timeoutSeconds: 3
-          volumeMounts:
-            - name: tmp
-              mountPath: /tmp
-      volumes:
-        - name: tmp
-          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
