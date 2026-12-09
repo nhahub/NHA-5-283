@@ -65,7 +65,7 @@ Production-oriented cloud-native DevOps platform built from scratch for the **Di
 
 <!-- Replace the path below with your exact saved image filename -->
 <div align="center">
-  <img src="docs/platform-architecture.png" alt="DEPI Nexus FireGrill Cloud-Native DevOps Platform Architecture" width="100%" />
+  <img src="docs/DEPI_Cloud_Native_DevSecOps_Architecture.jpeg" alt="DEPI Nexus FireGrill Cloud-Native DevOps Platform Architecture" width="100%" />
 </div>
 
 ### Live Request & Zero-Trust Traffic Flow
@@ -91,7 +91,7 @@ flowchart LR
 
 <!-- Replace the path below with your exact saved DEPI infographic filename -->
 <div align="center">
-  <img src="docs/depi-infographic.png" alt="DEPI DevOps Track Graduation Project Roadmap Infographic" width="100%" />
+  <img src="docs/DEPI_Grad_Info_graph.jpeg" alt="DEPI DevOps Track Graduation Project Roadmap Infographic" width="100%" />
 </div>
 
 ---
