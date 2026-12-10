@@ -245,6 +245,7 @@ resource "aws_instance" "k8s_workers" {
 # 5 Application Load Balancer (Routes to Gateway API NodePort)
 
 
+
 resource "aws_lb" "app_alb" {
   name               = "${var.project_name}-alb"
   internal           = false
