@@ -1,6 +1,6 @@
-# =====================
-# 1. Security Groups
-# =====================
+
+# 1 Security Groups
+
 
 resource "aws_security_group" "alb_sg" {
   name        = "${var.project_name}-ALB-SG"
@@ -103,9 +103,9 @@ resource "aws_security_group" "k8s_sg" {
   tags = { Name = "${var.project_name}-K8s-Cluster-SG" }
 }
 
-# =====================
-# 2. SSH Key Pair
-# =====================
+
+# 2 SSH Key Pair
+
 
 resource "tls_private_key" "rsa_key" {
   algorithm = "RSA"
@@ -123,9 +123,9 @@ resource "local_file" "private_key" {
   file_permission = "0400"
 }
 
-# =====================
-# 3. Ubuntu 22.04 AMI
-# =====================
+
+# 3 Ubuntu 22.04 AMI
+
 
 data "aws_ami" "ubuntu" {
   most_recent = true
@@ -137,9 +137,9 @@ data "aws_ami" "ubuntu" {
   }
 }
 
-# =====================
-# 4. EC2 Instances (Total = 7 vCPUs)
-# =====================
+
+# 4 EC2 Instances (Total = 7 vCPUs)
+
 
 # Bastion Host & Ansible Controller (1 vCPU)
 resource "aws_instance" "bastion" {
@@ -241,9 +241,9 @@ resource "aws_instance" "k8s_workers" {
   }
 }
 
-# =====================
-# 5. Application Load Balancer (Routes to Gateway API NodePort)
-# =====================
+
+# 5 Application Load Balancer (Routes to Gateway API NodePort)
+
 
 resource "aws_lb" "app_alb" {
   name               = "${var.project_name}-alb"

@@ -1,29 +1,30 @@
 node_modules/
-# Terraform & Secrets (NEVER COMMIT)
+
 **/.terraform/
 *.tfstate
 *.tfstate.*
 *.pem
 terraform/inventory.ini
 
-# Node, Env & Local Archives
+
 node_modules/
 .env
 *.zip
 *.bak
 
-# Terraform
+
 **/.terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
 crash.log
 
-# Secrets & Generated Files
+
 *.pem
 *.key
 .env
 terraform/inventory.ini
 
-# Node
+
+
 node_modules/

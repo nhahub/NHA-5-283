@@ -1,4 +1,4 @@
-# 1. Auto-generate Ansible Inventory with live Private IPs
+# 1 Auto-generate Ansible Inventory with live Private IPs
 resource "local_file" "ansible_inventory" {
   filename = "${path.module}/inventory.ini"
   content  = <<-EOF
@@ -20,7 +20,7 @@ ansible_ssh_common_args='-o StrictHostKeyChecking=no'
 EOF
 }
 
-# 2. Push Key, Inventory & Playbooks to Bastion and Trigger Ansible Automatically
+# 2 Push Key, Inventory & Playbooks to Bastion and Trigger Ansible Automatically
 resource "null_resource" "bastion_ansible_bootstrap" {
   depends_on = [
     aws_instance.bastion,
